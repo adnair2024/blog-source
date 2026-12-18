@@ -1,3 +1,2 @@
-{{- /* The old theme's homepage slides (content/slide*.md) are headless content: send visitors to the blog index. */ -}}
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{{ "" | absURL }}"><meta http-equiv="refresh" content="0; url={{ "" | absURL }}"><title>~/blog</title></head><body><a href="{{ "" | absURL }}">~/blog</a></body></html>
+{{- /* The old theme's homepage slides (content/slide*.md) are headless content: forward to the blog index. */ -}}
+{{- partial "redirect.html" (dict "url" site.Home.Permalink) -}}

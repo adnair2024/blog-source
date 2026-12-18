@@ -25,15 +25,22 @@ jobs:
         # baseURL comes from hugo.toml (https://adnr.me/blog/). Overriding it here made every
         # CSS/JS link point at adnair2024.github.io, which redirects to adnr.me, and browsers
         # refuse those stylesheets/scripts because they carry integrity + crossorigin.
-        run: hugo --minify
+        run: hugo --minify --cleanDestinationDir
 
-      - name: Deploy to adnair2024.github.io/blog/
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.GH_PAT }}
-          external_repository: adnair2024/adnair2024.github.io
-          publish_branch: main
-          publish_dir: ./public
-          destination_dir: blog
-          keep_files: true
-          force_orphan: false
+      # Replace blog/ in the site repo with exactly this build. The old deploy kept every file it
+      # had ever published, so pages from the previous theme (tags.html, post.html, slide*.html...)
+      # stayed online unstyled. Only blog/ is touched; the rest of the site repo is left alone.
+      - name: Deploy to adnr.me/blog/
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${GH_PAT}@github.com/adnair2024/adnair2024.github.io.git" site
+          test -f public/index.html
+          rm -rf site/blog
+          cp -r public site/blog
+          cd site
+          git add -A blog
+          if git diff --cached --quiet; then echo "blog unchanged"; exit 0; fi
+          git -c user.name=adnair2024 -c user.email=adnair2024@users.noreply.github.com \
+            commit -q -m "deploy: adnair2024/blog-source@${GITHUB_SHA}"
+          git push origin HEAD:main

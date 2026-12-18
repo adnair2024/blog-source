@@ -34,7 +34,9 @@
       </ul>
       <div class="actions side-links">
         <a class="btn btn-primary" href="{{ "" | absURL }}">cd ~/blog</a>
-        <a class="btn" href="{{ "tags.html" | absURL }}">tags</a>
+        {{- with site.GetPage "/tags" }}
+        <a class="btn" href="{{ .Permalink }}">tags</a>
+        {{- end }}
       </div>
     </nav>
   </div>
