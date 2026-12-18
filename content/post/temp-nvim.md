@@ -103,7 +103,8 @@ if __name__ == "__main__":
     main()
 ]]
 
-}```
+}
+```
 
 The templates.lua file is just meant to be a data layer used to store templates and 
 a function to render those templates. We're storing our templates in a lookup table 

@@ -21,6 +21,14 @@ jobs:
           hugo-version: 'latest'
           extended: true
 
+      # A code fence that closes on the same line as code (like "}```") swallows the rest of the
+      # post into the code block. Flag it so it can be fixed before it looks broken.
+      - name: Check code fences
+        run: |
+          if grep -nE '[^`[:space:]][[:space:]]*```[[:space:]]*$' content/post/*.md; then
+            echo "::warning::A code fence above closes on the same line as code; put the closing \`\`\` on its own line."
+          fi
+
       - name: Build Hugo site
         # baseURL comes from hugo.toml (https://adnr.me/blog/). Overriding it here made every
         # CSS/JS link point at adnair2024.github.io, which redirects to adnr.me, and browsers

@@ -80,7 +80,8 @@ Or clone and run it against any directory:
 ```bash 
 git clone https://github.com/adnair2024/termwerm.git
 cd termwerm
-go run . /path/to/project```
+go run . /path/to/project
+```
 
 If you prefer using it in CI or pre-commit hooks, it also supports headless execution to write out the Markdown audit directly without firing up the TUI:
 
