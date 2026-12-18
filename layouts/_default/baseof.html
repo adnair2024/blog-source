@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := cond .IsHome "blog · Ashwin Nair" (printf "%s · Ashwin Nair" .Title) }}
+  <title>{{ $title }}</title>
+  {{- $desc := "" }}
+  {{- if .IsPage }}{{ $desc = partial "blurb.html" . }}{{ else }}{{ $desc = "Ashwin Nair's blog: Linux, security tooling, Neovim and the things I build." }}{{ end }}
+  <meta name="description" content="{{ $desc }}">
+  <meta name="theme-color" content="#121212">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ partial "site-root.html" . }}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ partial "site-root.html" . }}favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ partial "site-root.html" . }}apple-touch-icon.png">
+  <link rel="preload" href="{{ partial "site-root.html" . }}fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ partial "site-root.html" . }}fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {{- with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="Ashwin Nair's blog">
+  {{- end }}
+  <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- $css := resources.Get "css/blog.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.Permalink }}">
+  {{- $js := slice (resources.Get "js/clock.js") (resources.Get "js/magnetic.js") (resources.Get "js/media.js") | resources.Concat "js/blog.js" | minify | fingerprint }}
+  <script src="{{ $js.Permalink }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "topbar.html" . }}
+  <main id="main" class="desk">
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+</html>

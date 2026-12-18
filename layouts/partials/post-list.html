@@ -1,0 +1,13 @@
+{{- /* Rows like the blog window on adnr.me: date | title + blurb + tags. Pass a page collection. */ -}}
+<ul class="posts">
+  {{- range . }}
+  <li class="post-row">
+    <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    <div class="post-main">
+      <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with partial "blurb.html" . }}<span class="post-blurb">{{ . }}</span>{{ end }}
+      <span class="post-meta">{{ .ReadingTime }} min read{{ range .GetTerms "tags" }} · <a href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a>{{ end }}</span>
+    </div>
+  </li>
+  {{- end }}
+</ul>

@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- $file := printf "%s.md" .File.ContentBaseName }}
+<div class="workspaces">
+  <div class="ws">
+    <article class="win win-main win-post is-focused" aria-labelledby="post-h">
+      <p class="win-title" aria-hidden="true">kitty — ~/blog/{{ path.Join .Section $file }}</p>
+      <p class="cmd"><span aria-hidden="true">$ </span>cat {{ $file }}</p>
+      <header class="post-head">
+        <h1 class="post-h1" id="post-h">{{ .Title }}</h1>
+        <p class="post-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          · {{ .ReadingTime }} min read
+          {{- with .GetTerms "categories" }} · in {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.LinkTitle | lower }}</a>{{ end }}{{ end }}
+        </p>
+        {{- with .GetTerms "tags" }}
+        <ul class="chips">
+          {{- range . }}<li><a class="chip" href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a></li>{{ end }}
+        </ul>
+        {{- end }}
+      </header>
+      <div class="prose">{{ .Content }}</div>
+    </article>
+
+    <nav class="win win-side win-sticky" aria-labelledby="nav-h">
+      <p class="win-title" aria-hidden="true">kitty — ~/blog</p>
+      <h2 class="cmd" id="nav-h"><span aria-hidden="true">$ </span>ls ../</h2>
+      <ul class="side-nav">
+        {{- with .NextInSection }}
+        <li><span class="side-label">newer</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+        {{- with .PrevInSection }}
+        <li><span class="side-label">older</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+      <div class="actions side-links">
+        <a class="btn btn-primary" href="{{ "" | absURL }}">cd ~/blog</a>
+        <a class="btn" href="{{ "tags.html" | absURL }}">tags</a>
+      </div>
+    </nav>
+  </div>
+</div>
+{{ end }}

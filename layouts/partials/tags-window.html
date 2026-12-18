@@ -1,0 +1,21 @@
+<section class="win win-side" aria-labelledby="tags-h">
+  <p class="win-title" aria-hidden="true">kitty — ~/blog/tags</p>
+  <h2 class="cmd" id="tags-h"><span aria-hidden="true">$ </span>ls ~/blog/tags</h2>
+  <ul class="chips">
+    {{- range site.Taxonomies.tags.ByCount }}
+    <li><a class="chip" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle | lower }} <span class="count">{{ .Count }}</span></a></li>
+    {{- end }}
+  </ul>
+  {{- with site.Taxonomies.categories }}
+  <h2 class="cmd cmd-gap"><span aria-hidden="true">$ </span>ls ~/blog/categories</h2>
+  <ul class="chips">
+    {{- range .ByCount }}
+    <li><a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle | lower }} <span class="count">{{ .Count }}</span></a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  <div class="actions side-links">
+    <a class="btn" href="{{ "index.xml" | absURL }}">rss ↗</a>
+    <a class="btn" href="{{ partial "site-root.html" . }}">cd ~</a>
+  </div>
+</section>

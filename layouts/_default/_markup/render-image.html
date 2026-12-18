@@ -1,0 +1,3 @@
+{{- /* Post images sit in a .media-frame: a placeholder shows until the image loads (assets/js/media.js). */ -}}
+<span class="media-frame"><img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async"></span>
+{{- /**/ -}}

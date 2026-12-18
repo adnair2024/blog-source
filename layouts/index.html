@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Type" "post" }}
+<div class="workspaces">
+  <div class="ws">
+    <section class="win win-main is-focused" aria-labelledby="readme-h">
+      <p class="win-title" aria-hidden="true">kitty — ~/blog/README</p>
+      <h1 class="cmd" id="readme-h"><span aria-hidden="true">$ </span>cat ~/blog/README</h1>
+      <div class="prose prose-readme">{{ .Content }}</div>
+
+      <div class="cmd-row cmd-gap">
+        <h2 class="cmd" id="posts-h"><span aria-hidden="true">$ </span>ls -t ~/blog</h2>
+        <span class="note">{{ len $posts }} posts</span>
+      </div>
+      {{ partial "post-list.html" $posts.ByDate.Reverse }}
+    </section>
+    {{ partial "tags-window.html" . }}
+  </div>
+</div>
+{{ end }}

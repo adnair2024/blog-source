@@ -1,0 +1,17 @@
+{{- /* One-line blurb: description if set, else the first sentence of the first real paragraph
+       (same rule adnr.me uses when it lists posts). Returns plain text. */ -}}
+{{- $out := "" }}
+{{- with .Description }}{{ $out = . }}{{ else }}
+  {{- range findRE `<p>[\s\S]*?</p>` .Content }}
+    {{- if not $out }}
+      {{- $t := trim (. | plainify | htmlUnescape) " \n\t\r" }}
+      {{- if $t }}
+        {{- $t = replaceRE `\s+` " " $t }}
+        {{- with findRE `^.*?[.!?](\s|$)` $t 1 }}{{ $t = trim (index . 0) " \n\t\r" }}{{ end }}
+        {{- $out = $t }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if gt (len $out) 140 }}{{ $out = printf "%s…" (trim (substr $out 0 137) " ") }}{{ end }}
+{{- return $out }}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="workspaces lost">
+  <section class="win is-focused" aria-labelledby="lost-h">
+    <p class="win-title" aria-hidden="true">kitty — ~/blog</p>
+    <h1 class="cmd" id="lost-h"><span aria-hidden="true">$ </span>cd: no such file or directory</h1>
+    <p class="hero-copy">That post doesn't exist here.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ "" | absURL }}">cd ~/blog</a>
+      <a class="btn" href="{{ partial "site-root.html" . }}">cd ~</a>
+    </div>
+  </section>
+</div>
+{{ end }}

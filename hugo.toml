@@ -1,17 +1,13 @@
 baseURL = "https://adnr.me/blog/"
 locale = "en-us"
 title = "Ash's Blog"
-theme = "brewm"
 
+# The blog lives under adnr.me/blog/, next to the Astro site at adnr.me.
+# Layouts are our own (layouts/, assets/), styled to match adnr.me; no theme.
 # Important for subdirectory deployment:
 relativeURLs = false
 uglyURLs = true
 canonifyURLs = true
-
-
-[params.home]
-  featuredListing = ['categories', 'tags']
-  disableSlide = false
 
 [[menu.main]]
   name = "Home"
@@ -27,3 +23,8 @@ canonifyURLs = true
   name = "Tags"
   url = "/tags/"
   weight = 30
+
+# Code highlighting uses CSS classes (assets/css/blog.css), not inline styles,
+# so the blog works under the main site's CSP (style-src 'self').
+[markup.highlight]
+  noClasses = false

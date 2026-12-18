@@ -1,0 +1,6 @@
+{{- /* Root of the main site (adnr.me), from baseURL. Use this for links outside /blog/:
+       canonifyURLs would turn a plain "/" into the blog's own root. */ -}}
+{{- $u := urls.Parse site.BaseURL }}
+{{- $root := "/" }}
+{{- if $u.Host }}{{ $root = printf "%s://%s/" $u.Scheme $u.Host }}{{ end }}
+{{- return $root }}

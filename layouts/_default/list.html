@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $dir := strings.TrimSuffix "/" (strings.TrimSuffix ".html" (strings.TrimPrefix "/" (strings.TrimPrefix (urls.Parse site.BaseURL).Path .RelPermalink))) }}
+<div class="workspaces">
+  <div class="ws">
+    <section class="win win-main is-focused" aria-labelledby="list-h">
+      <p class="win-title" aria-hidden="true">kitty — ~/blog/{{ $dir }}</p>
+      <div class="cmd-row">
+        <h1 class="cmd" id="list-h"><span aria-hidden="true">$ </span>ls -t ~/blog/{{ $dir }}</h1>
+        <span class="note">{{ len .RegularPages }} posts</span>
+      </div>
+      {{ partial "post-list.html" .RegularPages.ByDate.Reverse }}
+    </section>
+    {{ partial "tags-window.html" . }}
+  </div>
+</div>
+{{ end }}

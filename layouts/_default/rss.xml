@@ -67,7 +67,7 @@
       {{- end }}
     {{- end }}
     {{- range $index, $data := $pages }}
-      {{- $cover := partial "page/cover.html" (dict "page" .) }}
+      {{- $cover := "" }}{{ with or .Params.cover .Params.image }}{{ $cover = . }}{{ end }}{{ with .Resources.GetMatch "cover.*" }}{{ $cover = .Permalink }}{{ end }}
       {{- $desc := or .Params.Description .Description .Params.Subtitle | default .Summary }}
       {{- $author := or .Params.author .Params.authors | default  site.Params.Author.Name }}
       {{- with or (.GetTerms "authors") (.GetTerms "author") }}
