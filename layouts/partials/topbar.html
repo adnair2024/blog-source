@@ -1,7 +1,7 @@
 {{- /* Waybar-style bar, same as adnr.me. Workspace 3 (blog) is the active one here. */ -}}
 {{- $path := "~/blog" }}
 {{- if .IsPage }}{{ $path = printf "~/blog/%s" (path.Join .Section .File.ContentBaseName) }}
-{{- else if not .IsHome }}{{ $path = printf "~/blog/%s" (strings.TrimSuffix "/" (strings.TrimSuffix ".html" (strings.TrimPrefix "/" (strings.TrimPrefix (urls.Parse site.BaseURL).Path .RelPermalink)))) }}{{ end }}
+{{- else if not .IsHome }}{{ $path = printf "~/blog/%s" (strings.TrimSuffix "/" (strings.TrimSuffix "index" (strings.TrimSuffix ".html" (strings.TrimPrefix "/" (strings.TrimPrefix (urls.Parse site.BaseURL).Path .RelPermalink))))) }}{{ end }}
 <header class="topbar">
   <nav aria-label="Workspaces" class="ws-nav">
     <a class="ws-btn" href="{{ partial "site-root.html" . }}">1 home</a>
