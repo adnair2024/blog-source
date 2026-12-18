@@ -22,7 +22,10 @@ jobs:
           extended: true
 
       - name: Build Hugo site
-        run: hugo --minify --baseURL "https://adnair2024.github.io/blog/"
+        # baseURL comes from hugo.toml (https://adnr.me/blog/). Overriding it here made every
+        # CSS/JS link point at adnair2024.github.io, which redirects to adnr.me, and browsers
+        # refuse those stylesheets/scripts because they carry integrity + crossorigin.
+        run: hugo --minify
 
       - name: Deploy to adnair2024.github.io/blog/
         uses: peaceiris/actions-gh-pages@v4
