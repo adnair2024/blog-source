@@ -28,3 +28,7 @@ canonifyURLs = true
 # so the blog works under the main site's CSP (style-src 'self').
 [markup.highlight]
   noClasses = false
+
+# index.json feeds the tags, stats and fortune windows on adnr.me's blog view.
+[outputs]
+  home = ["html", "rss", "json"]

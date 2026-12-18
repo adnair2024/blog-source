@@ -1,0 +1,14 @@
+{{- /* blog/index.json: build-time data for adnr.me's blog view (tags, stats, fortune windows).
+       adnair2024.github.io reads it in src/lib/blog.ts. */ -}}
+{{- $posts := where site.RegularPages "Type" "post" -}}
+{{- $list := slice -}}
+{{- range $posts.ByDate.Reverse -}}
+  {{- $tags := slice -}}
+  {{- range .GetTerms "tags" }}{{ $tags = $tags | append (.LinkTitle | lower) }}{{ end -}}
+  {{- $list = $list | append (slice (dict "title" .Title "url" .Permalink "date" (.Date.Format "2006-01-02") "words" .WordCount "blurb" (partial "blurb.html" .) "tags" $tags)) -}}
+{{- end -}}
+{{- $tagList := slice -}}
+{{- range site.Taxonomies.tags.ByCount -}}
+  {{- $tagList = $tagList | append (slice (dict "name" (.Page.LinkTitle | lower) "url" .Page.Permalink "count" .Count)) -}}
+{{- end -}}
+{{- dict "posts" $list "tags" $tagList | jsonify (dict "indent" "  ") -}}
