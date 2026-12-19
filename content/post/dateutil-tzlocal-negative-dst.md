@@ -1,5 +1,5 @@
 +++
-date = '2026-12-19T00:45:00-06:00'
+date = '2026-12-19T00:15:00-06:00'
 draft = false
 title = 'Ireland, negative DST, and a backwards tzlocal() in dateutil'
 type = 'post'
