@@ -55,6 +55,8 @@ I use my phone a lot, and the 15 Pro is still plenty for me. I don't really see 
 
 ### Watch - Apple Watch SE
 
+![Apple Watch SE](/images/setup-2026/apple-watch.jpg)
+
 It works great, and I'm trying to get more use out of it this year.
 
 ### Headphones - AirPods Max (USB-C)
