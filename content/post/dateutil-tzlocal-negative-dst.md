@@ -116,5 +116,6 @@ already fixed, and I only found that out because I ran it before touching
 anything. That's now step one for me. I also didn't know negative DST was a
 thing, and it's a nice example of how "the data is correct" and "the code is
 correct" can both be true and still give you a wrong answer when they make
-different assumptions. I'm sending the fix upstream as a pull request, and
-I'll update this post with how it goes.
+different assumptions. The fix is up for review as
+[pull request #1720](https://github.com/dateutil/dateutil/pull/1720), and I'll
+update this post with how it goes.
