@@ -122,5 +122,6 @@ against real `git http-backend`.
 What I took from this one is that "scoped to a URL" only means something if
 you check the scope on every request, not once at the start. Redirects are
 exactly where that breaks, because the URL changes under you without your code
-asking for it. The fix is going up as a pull request on dulwich, and I'll update
-this post with how it goes.
+asking for it. The fix is up for review as
+[pull request #2636](https://github.com/jelmer/dulwich/pull/2636), and I'll
+update this post with how it goes.
